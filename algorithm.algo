@@ -1,0 +1,32 @@
+ALGORITHM AnalyzeSentence
+VAR
+    lengthCounter, wordCounter, vowelCounter : INTEGER
+    ch : CHAR
+BEGIN
+    lengthCounter := 0
+    wordCounter := 1
+    vowelCounter := 0
+
+    READ ch
+
+    WHILE ch <> '.' DO
+        lengthCounter := lengthCounter + 1
+
+        IF ch = 'a' OR ch = 'e' OR ch = 'i' OR ch = 'o' OR ch = 'u'
+           OR ch = 'A' OR ch = 'E' OR ch = 'I' OR ch = 'O' OR ch = 'U' THEN
+            vowelCounter := vowelCounter + 1
+        END_IF
+
+        IF ch = ' ' THEN
+            wordCounter := wordCounter + 1
+        END_IF
+
+        READ ch
+    END_WHILE
+
+    lengthCounter := lengthCounter + 1
+
+    OUTPUT "Length of sentence: ", lengthCounter
+    OUTPUT "Number of words: ", wordCounter
+    OUTPUT "Number of vowels: ", vowelCounter
+END
